@@ -1,11 +1,21 @@
 ```bash
+
 *** bash -lc /bin/bash -lc "cat > Panduan-SSH-AWS-EC2-dan-Command-Terminal.md <<'MARKDOWN'
+
 ```
+<p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/3/35/Tux.svg" alt="Tux, maskot Linux" height="44">
+  <img src="https://ish.app/assets/icon.png" alt="Logo iSH Shell" height="44">
+  <img src="https://holzschu.github.io/a-Shell_iOS/assets/appstore.png" alt="Logo a-Shell" height="44">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="Logo AWS" height="44">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg" alt="Logo Git" height="44">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Logo Docker" height="44">
+  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" alt="Logo Node.js" height="44">
+</p>
 
-## *** Panduan SSH AWS EC2 dan command terminal
+## Panduan SSH AWS EC2 dan command terminal
 
-
-**Untuk iPhone dan EC2 Ubuntu.** Pilih satu aplikasi SSH. Selepas berjaya masuk, arahan Git, Docker, Node.js, Codex, MCP dan API boleh dijalankan dalam sesi SSH yang sama.
+** Untuk iPhone dan EC2 Ubuntu.Pilih satu aplikasi SSH. Selepas berjaya masuk, arahan Git, Docker, Node.js, Codex, MCP dan API boleh dijalankan dalam sesi SSH yang sama.
 
 ```bash
 1. [Sediakan AWS EC2](#1-sediakan-aws-ec2)
