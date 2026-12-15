@@ -1,3 +1,17 @@
+# cli-install
+
+**One-line commands to install Wasmer on your system.**
+
+[![Build Status](https://github.com/wasmerio/wasmer-install/workflows/ci/badge.svg?branch=master)](https://github.com/wasmerio/wasmer-install/actions)
+[![Packaging status](https://repology.org/badge/tiny-repos/wasmer.svg)](https://repology.org/project/wasmer/versions)
+
+## Packaging status
+
+[![Packaging status](https://repology.org/badge/vertical-allrepos/wasmer.svg)](https://repology.org/project/wasmer/versions)
+
+## Compatibility
+
+- The Shell installer can be used on Windows via the [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/about).
 ```bash
 
 *** bash -lc /bin/bash -lc "cat > Panduan-SSH-AWS-EC2-dan-Command-Terminal.md <<'MARKDOWN'
