@@ -1,12 +1,13 @@
 ```bash
-*** bash -lc /bin/bash -lc "cat >*** Panduan-SSH-AWS-EC2-dan-Command-Terminal.md <<'MARKDOWN'
+*** bash -lc /bin/bash -lc "cat > Panduan-SSH-AWS-EC2-dan-Command-Terminal.md <<'MARKDOWN'
 ```
 
-## Panduan SSH AWS EC2 dan command terminal
+## *** Panduan SSH AWS EC2 dan command terminal
 
 
 **Untuk iPhone dan EC2 Ubuntu.** Pilih satu aplikasi SSH. Selepas berjaya masuk, arahan Git, Docker, Node.js, Codex, MCP dan API boleh dijalankan dalam sesi SSH yang sama.
 
+```bash
 1. [Sediakan AWS EC2](#1-sediakan-aws-ec2)
 
 2. [Sambung dari a-Shell, iSH atau terminal lain](#2-sambung-dari-iphone-atau-komputer)
@@ -26,8 +27,11 @@
 9. [Panggil API daripada terminal](#9-panggil-api-daripada-terminal)
 
 10. [Selesaikan masalah](#10-selesaikan-masalah)
+```
+
 
 ## 1. Sediakan AWS EC2
+```bash
 
 Dalam **AWS Console → EC2 → Instances**, pilih instance anda. Semak **Public IPv4 address** atau **Public IPv4 DNS** dan pastikan instance sedang berjalan. Dalam **Security → Security groups → Inbound rules**, benarkan **SSH, TCP 22** daripada IP awam semasa anda, contohnya melalui pilihan **My IP**. Jika bertukar antara Wi-Fi, data mudah alih atau WARP, semak semula IP sumber.
 
@@ -50,6 +54,8 @@ Pilih cara log masuk:
 - **Mahu kunci khas setiap aplikasi.** Cipta kunci pada aplikasi berkenaan dan daftar fail `.pub` menggunakan sesi EC2 yang masih terbuka. Jika tiada sesi terbuka, gunakan akses sedia ada seperti EC2 Instance Connect atau Session Manager jika tersedia.
 
 Pada sambungan pertama, SSH mungkin memaparkan cap jari hos. Bandingkan dengan cap jari instance melalui AWS sebelum terima. [Panduan SSH AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect-linux-inst-ssh.html) · [Pilihan sambungan EC2](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/connect.html)
+
+```
 
 ## 2. Sambung dari iPhone atau komputer
 
