@@ -7,7 +7,7 @@ Sambung SSH ke AWS EC2 dari iPhone, Android dan komputer
 |Username  |`ubuntu`                                   |
 |Pengesahan|SSH key                                    |
 
-##### Contoh menggunakan Ubuntu dan port 22. Jika profil xTerminal yang sudah berfungsi menggunakan username atau port lain, ikut nilai dalam profil itu. Dalam AWS Console, semak bahawa instance sedang berjalan dan Public IPv4 DNS masih sepadan dengan hostname di atas.
+##### *Contoh menggunakan Ubuntu dan port 22. Jika profil xTerminal yang sudah berfungsi menggunakan username atau port lain, ikut nilai dalam profil itu. Dalam AWS Console, semak bahawa instance sedang berjalan dan Public IPv4 DNS masih sepadan dengan hostname di atas.*
 
  ##### 1. Sediakan SSH key dalam aplikasi pilihan anda
 
