@@ -82,54 +82,70 @@ ssh-keygen -t ed25519 -C "computer-ec2" -f ~/.ssh/ec2_computer_ed25519
 cat ~/.ssh/ec2_computer_ed25519.pub
 ```
 
-[AWS Console](https://console.aws.amazon.com/)
+[Power Shell](https://console.aws.amazon.com/)
 
-Jika ssh tiada, pasang OpenSSH Client melalui Optional features dalam Windows. Jalankan arahan ini dalam PowerShell.
+ `Jika ssh tiada, pasang OpenSSH Client melalui Optional features dalam Windows. Jalankan arahan ini dalam PowerShell.`
 
+```tsx
 New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.ssh" | Out-Null
 ssh-keygen -t ed25519 -C "windows-ec2" -f "$env:USERPROFILE\.ssh\ec2_windows_ed25519"
 Get-Content "$env:USERPROFILE\.ssh\ec2_windows_ed25519.pub"
+```
 
-2. Daftar public key menggunakan xTerminal yang sudah login ke EC2
+ ## `Daftar public key menggunakan xTerminal yang sudah login ke EC2`
 
-1. Buka sesi xTerminal yang masih bersambung. Jalankan whoami dan pastikan hasilnya ubuntu, atau nama akaun yang akan anda gunakan untuk login.
-2. Dalam sesi EC2, jalankan:
+- `Buka sesi xTerminal yang masih bersambung. Jalankan whoami dan pastikan hasilnya ubuntu, atau nama akaun yang akan anda gunakan untuk login.`
 
+- **Dalam sesi EC2, jalankan:**
+
+```sh
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 nano ~/.ssh/authorized_keys
+```
 
-3. Pergi ke hujung fail dan tampal satu public key penuh pada satu baris baharu. Kekalkan baris sedia ada. Ulang pada baris baharu jika anda mendaftarkan key daripada beberapa aplikasi.
-4. Tekan Ctrl + O, kemudian Enter untuk simpan. Tekan Ctrl + X untuk keluar. Selepas itu jalankan:
+- **Pergi ke hujung fail dan tampal satu public key penuh pada satu baris baharu. Kekalkan baris sedia ada. Ulang pada baris baharu jika anda mendaftarkan key daripada beberapa aplikasi.**
 
+- **Tekan Ctrl + O, kemudian Enter untuk simpan. Tekan Ctrl + X untuk keluar. Selepas itu jalankan:**
+
+```sh
 chmod 600 ~/.ssh/authorized_keys
+```
 
-Jika nano tiada, gunakan arahan berikut dalam sesi EC2. Gantikan teks TAMPAL_BARIS_PUBLIC_KEY_DI_SINI dengan satu baris public key penuh. Kekalkan tanda petik tunggal dan gunakan cara ini sekali untuk setiap key yang belum didaftarkan.
+ ##### `Jika nano tiada, gunakan arahan berikut dalam sesi EC2. Gantikan teks |`TAMPAL_BARIS_PUBLIC_KEY_DI_SINI`| dengan satu baris public key penuh. Kekalkan tanda petik tunggal dan gunakan cara ini sekali untuk setiap key yang belum didaftarkan.`
 
+```sh
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 printf '\n%s\n' 'TAMPAL_BARIS_PUBLIC_KEY_DI_SINI' >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
+```
 
-Biarkan sesi xTerminal terbuka sehingga anda berjaya login dari aplikasi baharu. Jika tiada sesi lama, gunakan private key AWS asal yang masih dibenarkan atau kaedah akses yang tersedia untuk instance seperti EC2 Instance Connect.
+ ##### `Biarkan sesi xTerminal terbuka sehingga anda berjaya login dari aplikasi baharu. Jika tiada sesi lama, gunakan private key AWS asal yang masih dibenarkan atau kaedah akses yang tersedia untuk instance seperti EC2 Instance Connect.`
 
-3. Sambung ke hos EC2 anda
+ # Sambung ke hos EC2 anda
 
-Jalankan arahan ini dalam aplikasi tempatan, di luar sesi EC2 lama. Jika anda menggunakan nama fail key lain, ubah laluan selepas -i. Untuk key AWS asal .pem, gunakan laluan ke fail .pem tersebut. Pada terminal Unix, tetapkan akses fail itu kepada pemilik dengan chmod 600. Dalam klien berprofil, import fail melalui pengurus key aplikasi dan pilih key itu dalam profil.
+- `Jalankan arahan ini dalam aplikasi tempatan, di luar sesi EC2 lama. Jika anda menggunakan nama fail key lain, ubah laluan selepas -i. Untuk key AWS asal .pem, gunakan laluan ke fail .pem tersebut. Pada terminal Unix, tetapkan akses fail itu kepada pemilik dengan chmod 600. Dalam klien berprofil, import fail melalui pengurus key aplikasi dan pilih key itu dalam profil.`
 
-a-Shell
+ # [a-Shell](https://www.ashell.com/)
 
+```sh
 ssh -p 22 -o IdentitiesOnly=yes -i ~/Documents/.ssh/ec2_ashell_ed25519 ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com
+```
 
-iSH
+# [iSH Terminal](https://www.ish.com/)
 
+```sh
 ssh -p 22 -o IdentitiesOnly=yes -i ~/.ssh/ec2_ish_ed25519 ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com
+```
 
-Termux
+# Termux
 
+```sh
 ssh -p 22 -o IdentitiesOnly=yes -i ~/.ssh/ec2_termux_ed25519 ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com
+```
 
-Termius, Blink Shell dan xTerminal
+# Termius, Blink Shell dan xTerminal
 
 |Medan profil         |Nilai                                                |
 |---------------------|-----------------------------------------------------|
@@ -143,42 +159,51 @@ Termius, Blink Shell dan xTerminal
 • Termius: Buka Hosts → + → New Host, isi tetapan di atas dan pilih EC2 Termius di bahagian Key. Simpan dan buka hos tersebut untuk sambung.
 • Blink Shell: Jalankan config, buka Hosts, tambah hos, dan pilih ec2-blink dalam Keys. Simpan dan jalankan arahan di bawah.
 
-ssh ec2-ubuntu
+# ssh ec2-ubuntu
 
 • xTerminal atau klien SSH berprofil lain: Buka profil sedia ada atau tambah sambungan SSH dengan tetapan yang sama. Pilih key yang sudah berfungsi, kemudian tekan Connect.
 
-Terminal Linux atau macOS
-
+# Terminal Linux atau macOS
+```sh
 ssh -p 22 -o IdentitiesOnly=yes -i ~/.ssh/ec2_computer_ed25519 ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com
+```
 
-Windows PowerShell
+# Windows PowerShell
 
-ssh -p 22 -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\ec2_windows_ed25519" ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com
+```sh
+`ssh -p 22 -o IdentitiesOnly=yes -i "$env:USERPROFILE\.ssh\ec2_windows_ed25519" ubuntu@ec2-54-172-228-68.compute-1.amazonaws.com`
+```
 
 4. Sahkan sambungan pertama
 
-Jika app memaparkan host fingerprint jenis ED25519, jalankan arahan ini dalam sesi xTerminal yang sudah dipercayai dan bandingkan nilai SHA256:…. Jika jenis yang dipaparkan berlainan, bandingkan fingerprint untuk jenis itu. AWS juga menerangkan cara mendapatkan fingerprint daripada output konsol instance.
+***Jika app memaparkan host fingerprint jenis ED25519, jalankan arahan ini dalam sesi xTerminal yang sudah dipercayai dan bandingkan nilai SHA256:…. Jika jenis yang dipaparkan berlainan, bandingkan fingerprint untuk jenis itu. AWS juga menerangkan cara mendapatkan fingerprint daripada output konsol instance.***
 
+```sh
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+```
 
-Terima hos apabila fingerprint sepadan. Masukkan passphrase key jika aplikasi memintanya. Selepas login, jalankan:
+- Terima hos apabila fingerprint sepadan. Masukkan passphrase key jika aplikasi memintanya. Selepas login, jalankan:
 
+```bash
 whoami
 hostname
+```
 
-Bandingkan akaun dan nama hos dengan sesi xTerminal yang lama. Selepas berjaya, gunakan key dan profil yang sama untuk sambungan seterusnya.
+- Bandingkan akaun dan nama hos dengan sesi xTerminal yang lama. Selepas berjaya, gunakan key dan profil yang sama untuk sambungan seterusnya.
 
-5. Sambung semula ke sesi kerja dengan tmux
+#  Sambung semula ke sesi kerja dengan tmux
 
-Jalankan pada EC2 Ubuntu. Jika tmux belum dipasang, jalankan dua baris pertama sekali sahaja.
+***Jalankan pada EC2 Ubuntu. Jika tmux belum dipasang, jalankan dua baris pertama sekali sahaja.***
 
+```bash
 sudo apt update
 sudo apt install tmux
 tmux new -As kerja
+```
 
-Jalankan kerja anda dalam sesi kerja. Untuk keluar sementara, tekan Ctrl + B, lepaskan, kemudian tekan D. Jika SSH terputus, login semula dari mana-mana aplikasi dan jalankan tmux new -As kerja untuk kembali ke sesi yang sama, selagi EC2 dan sesi itu masih berjalan.
+*Jalankan kerja anda dalam sesi kerja. Untuk keluar sementara, tekan Ctrl + B, lepaskan, kemudian tekan D. Jika SSH terputus, login semula dari mana-mana aplikasi dan jalankan tmux new -As kerja untuk kembali ke sesi yang sama, selagi EC2 dan sesi itu masih berjalan.*
 
-6. Semak jika sambungan gagal
+# Semak jika sambungan gagal
 
 |Mesej                                   |Perkara yang perlu disemak                                                                                                                                                                                                                             |
 |----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -187,7 +212,7 @@ Jalankan kerja anda dalam sesi kerja. Untuk keluar sementara, tekan Ctrl + B, le
 |`Connection timed out`                  |Semak instance sedang berjalan dan DNS masih betul. Dalam **EC2 → Security → Security groups → Inbound rules**, semak port **TCP 22** dibenarkan daripada IP awam semasa anda. Semak semula IP sumber selepas bertukar Wi-Fi, data mudah alih atau VPN.|
 |`REMOTE HOST IDENTIFICATION HAS CHANGED`|Semak semula hos dan sahkan fingerprint sebenar melalui sumber AWS yang dipercayai sebelum mengubah rekod hos yang disimpan.                                                                                                                           |
 
-Rujukan
+# Rujukan
 
 • AWS — Sambung ke instance Linux melalui SSH
 • AWS — Tambah public key pada instance Linux
