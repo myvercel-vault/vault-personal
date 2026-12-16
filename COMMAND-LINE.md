@@ -39,7 +39,7 @@ Dalam **AWS Console** → EC2 → Instances, pilih instance anda. Semak Public I
 
 ```
 
- # Gantikan **EC2_PUBLIC_IP** di semua contoh dengan IP awam atau DNS sebenar. Jika prompt menunjukkan ubuntu@ip-172-31-..., bahagian ip-172-31-... biasanya nama hos dalaman AWS. Ambil alamat awam daripada AWS Console untuk sambungan terus dari iPhone. Jika instance tiada alamat awam, gunakan kaedah yang telah disediakan untuk rangkaian peribadi, seperti EC2 Instance Connect Endpoint atau Session Manager.
+ ##### Gantikan **EC2_PUBLIC_IP** di semua contoh dengan IP awam atau DNS sebenar. Jika prompt menunjukkan ubuntu@ip-172-31-..., bahagian ip-172-31-... biasanya nama hos dalaman AWS. Ambil alamat awam daripada AWS Console untuk sambungan terus dari iPhone. Jika instance tiada alamat awam, gunakan kaedah yang telah disediakan untuk rangkaian peribadi, seperti EC2 Instance Connect Endpoint atau Session Manager.
 
 Pilih cara log masuk:
 ```bash
