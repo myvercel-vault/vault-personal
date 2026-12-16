@@ -11,64 +11,58 @@ Sambung SSH ke AWS EC2 dari iPhone, Android dan komputer
 
  ##### 1. Sediakan SSH key dalam aplikasi pilihan anda
 
- ###Pilih bahagian yang sepadan dengan aplikasi anda. Untuk sambungan pertama dengan key baharu, buat key pada peranti, daftar public key di EC2 dalam langkah 2, kemudian sambung dalam langkah 3. Jika aplikasi anda sudah mempunyai private key yang berfungsi dengan EC2 ini, terus ke langkah 3 menggunakan key tersebut
+ *Pilih bahagian yang sepadan dengan aplikasi anda. Untuk sambungan pertama dengan key baharu, buat key pada peranti, daftar public key di EC2 dalam langkah 2, kemudian sambung dalam langkah 3. Jika aplikasi anda sudah mempunyai private key yang berfungsi dengan EC2 ini, terus ke langkah 3 menggunakan key tersebut*
 
-Untuk semua arahan ssh-keygen, masukkan passphrase bila diminta. Jika nama fail sudah wujud dan anda nampak soalan Overwrite (y/n)?, taip n untuk mengekalkan key lama. Anda boleh guna semula key itu atau cipta key dengan nama fail lain. Salin seluruh baris public key yang bermula dengan ssh-ed25519. Fail tanpa .pub ialah private key dan kekal pada peranti anda.
+ *Untuk semua arahan ssh-keygen, masukkan passphrase bila diminta. Jika nama fail sudah wujud dan anda nampak soalan Overwrite (y/n)?, taip n untuk mengekalkan key lama. Anda boleh guna semula key itu atau cipta key dengan nama fail lain. Salin seluruh baris public key yang bermula dengan ssh-ed25519. Fail tanpa .pub ialah private key dan kekal pada peranti anda*
 
-a-Shell — iPhone dan iPad
+ # a-Shell — iPhone dan iPad
 
-Jalankan dalam a-Shell sebelum masuk ke EC2. Klien SSH dan ssh-keygen tersedia dalam aplikasi.
+ *Jalankan dalam a-Shell sebelum masuk ke EC2. Klien SSH dan ssh-keygen tersedia dalam aplikasi.*
 
 ```tsx
-
 mkdir -p ~/Documents/.ssh
 chmod 700 ~/Documents/.ssh
 ssh-keygen -t ed25519 -C "iphone-ashell-ec2" -f ~/Documents/.ssh/ec2_ashell_ed25519
 cat ~/Documents/.ssh/ec2_ashell_ed25519.pub
-
 ```
 
  # iSH — iPhone dan iPad
 
-Jalankan dalam iSH sebelum masuk ke EC2.
+`Jalankan dalam iSH sebelum masuk ke EC2.`
 
-```tsx
-
+```sh
 apk update
 apk add openssh-client
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -C "iphone-ish-ec2" -f ~/.ssh/ec2_ish_ed25519
 cat ~/.ssh/ec2_ish_ed25519.pub
-
 ```
 
  # Termux — Android
 
-Jalankan dalam Termux sebelum masuk ke EC2.
+ `Jalankan dalam Termux sebelum masuk ke EC2`
 
-```tsx
-
+```sh
 pkg update
 pkg install openssh
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -C "android-termux-ec2" -f ~/.ssh/ec2_termux_ed25519
 cat ~/.ssh/ec2_termux_ed25519.pub
-
 ```
 
  # Termius — iPhone, Android dan komputer
 
-1. Buka Keychain. Pada telefon, buka **Vaults** → Keychain.
+ `1. Buka Keychain. Pada telefon, buka **Vaults** → Keychain.`
 
-2. Tekan + dan pilih **Generate Key** . Pada Android, pilih **New SSH Key** → **Generate new SSH Key** jika pilihan itu dipaparkan.
+ `2. Tekan + dan pilih **Generate Key** . Pada Android, pilih **New SSH Key** → **Generate new SSH Key** jika pilihan itu dipaparkan.`
 
-3. Pilih **Ed25519**, namakan key EC2 Termius, tetapkan passphrase dan simpan.
+ `3. Pilih **Ed25519**, namakan key EC2 Termius, tetapkan passphrase dan simpan.`
 
-4. Buka key yang baru disimpan dan salin Public Key. Nama menu boleh berubah mengikut versi.
+ `4. Buka key yang baru disimpan dan salin Public Key. Nama menu boleh berubah mengikut versi.`
 
-5. Daftar public key dalam langkah 2 dan buat profil sambungan dalam langkah 3.
+ `5. Daftar public key dalam langkah 2 dan buat profil sambungan dalam langkah 3.`
 
  # Blink Shell — iPhone dan iPad
 
