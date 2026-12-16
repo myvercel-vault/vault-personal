@@ -1,4 +1,4 @@
-## Untuk iPhone dan EC2 Ubuntu. Pilih satu aplikasi SSH. Selepas berjaya masuk, arahan Git, Docker, Node.js, Codex, MCP dan API boleh dijalankan dalam sesi SSH yang sama.
+ ## Untuk iPhone dan EC2 Ubuntu. Pilih satu aplikasi SSH. Selepas berjaya masuk, arahan Git, Docker, Node.js, Codex, MCP dan API boleh dijalankan dalam sesi SSH yang sama.
 
 <!-- BADGE > DOCKER HUB > VERSION (For the Badge) -->
   [dockerhub-version-ftb-img]: https://img.shields.io/docker/v/antelle/keeweb/latest?style=for-the-badge&logo=docker&logoColor=FFFFFF&logoSize=34&label=%20&color=ba5225
@@ -31,11 +31,11 @@ Dalam **AWS Console** → EC2 → Instances, pilih instance anda. Semak Public I
 
 ```bash
 
-|Sistem EC2  |Nama pengguna lazim|
+|Sistem **EC2**  |Nama pengguna lazim|
 |------------|-------------------|
-|Ubuntu      |`ubuntu`           |
-|Amazon Linux|`ec2-user`         |
-|Debian      |`admin`            |
+|**Ubuntu**      |`**ubuntu**`           |
+|**Amazon** **Linux**|`**ec2-user**`         |
+|**Debian**      |`**admin**`            |
 
 ```
 
