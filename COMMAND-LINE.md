@@ -29,17 +29,17 @@
 
 Dalam **AWS Console** → EC2 → Instances, pilih instance anda. Semak Public IPv4 address atau Public IPv4 DNS dan pastikan instance sedang berjalan. Dalam Security → Security groups → Inbound rules, benarkan SSH, TCP 22 daripada IP awam semasa anda, contohnya melalui pilihan My IP. Jika bertukar antara Wi-Fi, data mudah alih atau WARP, semak semula IP sumber.
 
-```bash
+```tsx
 
-|Sistem **EC2**  |Nama pengguna lazim|
+|Sistem EC2  |Nama pengguna lazim|
 |------------|-------------------|
-|**Ubuntu**      |`**ubuntu**`           |
-|**Amazon** **Linux**|`**ec2-user**`         |
-|**Debian**      |`**admin**`            |
+|Ubuntu      |     `ubuntu`      |
+|Amazon Linux|    `ec2-user`     |
+|Debian      |      `admin`      |
 
 ```
 
-Gantikan EC2_PUBLIC_IP di semua contoh dengan IP awam atau DNS sebenar. Jika prompt menunjukkan ubuntu@ip-172-31-..., bahagian ip-172-31-... biasanya nama hos dalaman AWS. Ambil alamat awam daripada AWS Console untuk sambungan terus dari iPhone. Jika instance tiada alamat awam, gunakan kaedah yang telah disediakan untuk rangkaian peribadi, seperti EC2 Instance Connect Endpoint atau Session Manager.
+ # Gantikan **EC2_PUBLIC_IP** di semua contoh dengan IP awam atau DNS sebenar. Jika prompt menunjukkan ubuntu@ip-172-31-..., bahagian ip-172-31-... biasanya nama hos dalaman AWS. Ambil alamat awam daripada AWS Console untuk sambungan terus dari iPhone. Jika instance tiada alamat awam, gunakan kaedah yang telah disediakan untuk rangkaian peribadi, seperti EC2 Instance Connect Endpoint atau Session Manager.
 
 Pilih cara log masuk:
 ```bash
