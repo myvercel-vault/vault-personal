@@ -19,7 +19,7 @@ Sambung SSH ke AWS EC2 dari iPhone, Android dan komputer
 
  *Jalankan dalam a-Shell sebelum masuk ke EC2. Klien SSH dan ssh-keygen tersedia dalam aplikasi.*
 
-```tsx
+```sh
 mkdir -p ~/Documents/.ssh
 chmod 700 ~/Documents/.ssh
 ssh-keygen -t ed25519 -C "iphone-ashell-ec2" -f ~/Documents/.ssh/ec2_ashell_ed25519
@@ -66,10 +66,10 @@ cat ~/.ssh/ec2_termux_ed25519.pub
 
  # Blink Shell — iPhone dan iPad
 
-- 1.Taip config dalam Blink.
-- 2. Buka Keys → + → Generate New. Pilih Ed25519 dan namakan key ec2-blink. Tetapkan passphrase jika pilihan itu tersedia.
-- 3. Buka key yang disimpan dan salin public key. Daftarkannya dalam langkah 2.
-- 4. Selepas pendaftaran, buat profil hos seperti dalam langkah 3.
+- 1. `Taip config dalam Blink.`
+- 2. `Buka Keys → + → Generate New. Pilih Ed25519 dan namakan key ec2-blink. Tetapkan passphrase jika pilihan itu tersedia.`
+- 3. `Buka key yang disimpan dan salin public key. Daftarkannya dalam langkah 2.`
+- 4. `Selepas pendaftaran, buat profil hos seperti dalam langkah 3.`
 
  # Terminal Linux atau macOS
 
@@ -82,7 +82,7 @@ ssh-keygen -t ed25519 -C "computer-ec2" -f ~/.ssh/ec2_computer_ed25519
 cat ~/.ssh/ec2_computer_ed25519.pub
 ```
 
-Windows PowerShell
+[AWS Console](https://console.aws.amazon.com/)
 
 Jika ssh tiada, pasang OpenSSH Client melalui Optional features dalam Windows. Jalankan arahan ini dalam PowerShell.
 
