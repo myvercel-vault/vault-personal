@@ -54,11 +54,11 @@ cat ~/.ssh/ec2_termux_ed25519.pub
 
  # Termius — iPhone, Android dan komputer
 
- `1. Buka Keychain. Pada telefon, buka **Vaults** → Keychain.`
+ `1. Buka Keychain. Pada telefon, buka `Vaults` → Keychain.`
 
- `2. Tekan + dan pilih **Generate Key** . Pada Android, pilih **New SSH Key** → **Generate new SSH Key** jika pilihan itu dipaparkan.`
+ `2. Tekan + dan pilih `Generate Key` . Pada Android, pilih `New SSH Key` → `Generate new SSH Key` jika pilihan itu dipaparkan.`
 
- `3. Pilih **Ed25519**, namakan key EC2 Termius, tetapkan passphrase dan simpan.`
+ `3. Pilih `Ed25519`, namakan key EC2 Termius, tetapkan passphrase dan simpan.`
 
  `4. Buka key yang baru disimpan dan salin Public Key. Nama menu boleh berubah mengikut versi.`
 
