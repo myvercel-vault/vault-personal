@@ -9,9 +9,9 @@ Sambung SSH ke AWS EC2 dari iPhone, Android dan komputer
 
 Contoh menggunakan Ubuntu dan port 22. Jika profil xTerminal yang sudah berfungsi menggunakan username atau port lain, ikut nilai dalam profil itu. Dalam AWS Console, semak bahawa instance sedang berjalan dan Public IPv4 DNS masih sepadan dengan hostname di atas.
 
-1. Sediakan SSH key dalam aplikasi pilihan anda
+ ##### 1. Sediakan SSH key dalam aplikasi pilihan anda
 
-Pilih bahagian yang sepadan dengan aplikasi anda. Untuk sambungan pertama dengan key baharu, buat key pada peranti, daftar public key di EC2 dalam langkah 2, kemudian sambung dalam langkah 3. Jika aplikasi anda sudah mempunyai private key yang berfungsi dengan EC2 ini, terus ke langkah 3 menggunakan key tersebut.
+ ###Pilih bahagian yang sepadan dengan aplikasi anda. Untuk sambungan pertama dengan key baharu, buat key pada peranti, daftar public key di EC2 dalam langkah 2, kemudian sambung dalam langkah 3. Jika aplikasi anda sudah mempunyai private key yang berfungsi dengan EC2 ini, terus ke langkah 3 menggunakan key tersebut
 
 Untuk semua arahan ssh-keygen, masukkan passphrase bila diminta. Jika nama fail sudah wujud dan anda nampak soalan Overwrite (y/n)?, taip n untuk mengekalkan key lama. Anda boleh guna semula key itu atau cipta key dengan nama fail lain. Salin seluruh baris public key yang bermula dengan ssh-ed25519. Fail tanpa .pub ialah private key dan kekal pada peranti anda.
 
@@ -19,14 +19,20 @@ a-Shell — iPhone dan iPad
 
 Jalankan dalam a-Shell sebelum masuk ke EC2. Klien SSH dan ssh-keygen tersedia dalam aplikasi.
 
+```tsx
+
 mkdir -p ~/Documents/.ssh
 chmod 700 ~/Documents/.ssh
 ssh-keygen -t ed25519 -C "iphone-ashell-ec2" -f ~/Documents/.ssh/ec2_ashell_ed25519
 cat ~/Documents/.ssh/ec2_ashell_ed25519.pub
 
-iSH — iPhone dan iPad
+```
+
+ # iSH — iPhone dan iPad
 
 Jalankan dalam iSH sebelum masuk ke EC2.
+
+```tsx
 
 apk update
 apk add openssh-client
@@ -35,9 +41,13 @@ chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -C "iphone-ish-ec2" -f ~/.ssh/ec2_ish_ed25519
 cat ~/.ssh/ec2_ish_ed25519.pub
 
-Termux — Android
+```
+
+ # Termux — Android
 
 Jalankan dalam Termux sebelum masuk ke EC2.
+
+```tsx
 
 pkg update
 pkg install openssh
@@ -46,29 +56,37 @@ chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -C "android-termux-ec2" -f ~/.ssh/ec2_termux_ed25519
 cat ~/.ssh/ec2_termux_ed25519.pub
 
-Termius — iPhone, Android dan komputer
+```
 
-1. Buka Keychain. Pada telefon, buka Vaults → Keychain.
-2. Tekan + dan pilih Generate Key. Pada Android, pilih New SSH Key → Generate new SSH Key jika pilihan itu dipaparkan.
-3. Pilih Ed25519, namakan key EC2 Termius, tetapkan passphrase dan simpan.
+ # Termius — iPhone, Android dan komputer
+
+1. Buka Keychain. Pada telefon, buka **Vaults** → Keychain.
+
+2. Tekan + dan pilih **Generate Key** . Pada Android, pilih **New SSH Key** → **Generate new SSH Key** jika pilihan itu dipaparkan.
+
+3. Pilih **Ed25519**, namakan key EC2 Termius, tetapkan passphrase dan simpan.
+
 4. Buka key yang baru disimpan dan salin Public Key. Nama menu boleh berubah mengikut versi.
+
 5. Daftar public key dalam langkah 2 dan buat profil sambungan dalam langkah 3.
 
-Blink Shell — iPhone dan iPad
+ # Blink Shell — iPhone dan iPad
 
-1. Taip config dalam Blink.
-2. Buka Keys → + → Generate New. Pilih Ed25519 dan namakan key ec2-blink. Tetapkan passphrase jika pilihan itu tersedia.
-3. Buka key yang disimpan dan salin public key. Daftarkannya dalam langkah 2.
-4. Selepas pendaftaran, buat profil hos seperti dalam langkah 3.
+- 1.Taip config dalam Blink.
+- 2. Buka Keys → + → Generate New. Pilih Ed25519 dan namakan key ec2-blink. Tetapkan passphrase jika pilihan itu tersedia.
+- 3. Buka key yang disimpan dan salin public key. Daftarkannya dalam langkah 2.
+- 4. Selepas pendaftaran, buat profil hos seperti dalam langkah 3.
 
-Terminal Linux atau macOS
+ # Terminal Linux atau macOS
 
-Jalankan dalam terminal komputer. Jika ssh tiada pada Ubuntu atau Debian, pasang klien dengan sudo apt update diikuti sudo apt install openssh-client. macOS menyediakan OpenSSH.
+ ### Jalankan dalam terminal komputer. Jika ssh tiada pada Ubuntu atau Debian, pasang klien dengan sudo apt update diikuti sudo apt install openssh-client. macOS menyediakan OpenSSH.
 
+```sh
 mkdir -p ~/.ssh
 chmod 700 ~/.ssh
 ssh-keygen -t ed25519 -C "computer-ec2" -f ~/.ssh/ec2_computer_ed25519
 cat ~/.ssh/ec2_computer_ed25519.pub
+```
 
 Windows PowerShell
 
